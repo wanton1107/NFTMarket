@@ -3,12 +3,17 @@ pragma solidity ^0.8.28;
 
 import {
     Initializable
-} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
+} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
 contract MyContractV2 is Initializable {
     uint256 public value;
     uint256 public version;
     bool private _migrated;
+
+    /// @custom:oz-upgrades-unsafe-allow constructor
+    constructor() {
+        _disableInitializers();
+    }
 
     function initialize(uint256 _value) public initializer {
         value = _value;

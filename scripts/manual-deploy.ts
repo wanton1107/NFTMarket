@@ -7,6 +7,18 @@
 import { network } from "hardhat";
 
 const { ethers } = await network.connect();
+const ERC1967_IMPLEMENTATION_SLOT =
+  "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc";
+const ERC1967_ADMIN_SLOT =
+  "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103";
+
+async function readAddressFromSlot(
+  contractAddress: string,
+  slot: string,
+): Promise<string> {
+  const rawValue = await ethers.provider.getStorage(contractAddress, slot);
+  return ethers.getAddress(ethers.dataSlice(rawValue, 12));
+}
 
 async function main() {
   const [owner] = await ethers.getSigners();
@@ -14,15 +26,12 @@ async function main() {
   const MyContractV1 = await ethers.getContractFactory("MyContractV1");
   const logicV1 = await MyContractV1.deploy();
   await logicV1.waitForDeployment();
-  await logicV1.initialize(100);
   const logicV1Address = await logicV1.getAddress();
-  const currentValue = await logicV1.value();
   console.log("logicV1Address:", logicV1Address);
-  console.log("logicV1 value:", currentValue.toString());
 
   // 初始化数据
   const initData = MyContractV1.interface.encodeFunctionData("initialize", [
-    999n,
+    100n,
   ]);
   console.log("initData:", initData);
   // 部署TransparentUpgradeableProxy
@@ -37,14 +46,27 @@ async function main() {
   await transparentUpgradeableProxy.waitForDeployment();
   const transparentUpgradeableProxyAddress =
     await transparentUpgradeableProxy.getAddress();
+  const implementationAddress = await readAddressFromSlot(
+    transparentUpgradeableProxyAddress,
+    ERC1967_IMPLEMENTATION_SLOT,
+  );
+  const proxyAdminAddress = await readAddressFromSlot(
+    transparentUpgradeableProxyAddress,
+    ERC1967_ADMIN_SLOT,
+  );
+  const ProxyAdmin = await ethers.getContractFactory("ProxyAdmin");
+  const proxyAdmin = ProxyAdmin.attach(proxyAdminAddress);
+  const proxiedV1 = MyContractV1.attach(transparentUpgradeableProxyAddress);
+  const proxiedValue = await proxiedV1.value();
+
   console.log(
-    "transparentUpgradeableProxyAddress:",
+    "proxyAddress:",
     transparentUpgradeableProxyAddress,
   );
-
-  // const logicV1Contract = MyContractV1.attach("0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1");
-  // const value = await logicV1Contract.value();
-  // console.log("value:", value.toString());
+  console.log("implementationAddress:", implementationAddress);
+  console.log("proxyAdminAddress:", proxyAdminAddress);
+  console.log("proxyAdmin owner:", await proxyAdmin.owner());
+  console.log("proxy value:", proxiedValue.toString());
 }
 
 main().catch((error) => {
