@@ -1,0 +1,5 @@
+{
+  "MockContractModule#NiuMaNFT": "0x7C51100518fF2a4b6332d817E9195D20b43B3949",
+  "TransparentNFTAuctionModule#NFTAuctionImplementation": "0x40E521f66d4aB64473294395Fd11eC34A5829D8a",
+  "TransparentNFTAuctionModule#NFTAuctionProxy": "0xa95B8411ce35D26Bf510C377B11780AF589dbe56"
+}

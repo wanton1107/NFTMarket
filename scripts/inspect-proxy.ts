@@ -1,4 +1,10 @@
 /*
+ * @Author: wangtong(39364)
+ * @Date: 2026-04-17 21:37:58
+ * @FilePath: /NFTMarket/scripts/inspect-proxy.ts
+ * @Description:
+ */
+/*
  * @Description: 查看 TransparentUpgradeableProxy 当前状态
  */
 import { network } from "hardhat";
@@ -18,7 +24,7 @@ async function readAddressFromSlot(
 }
 
 async function main() {
-  const proxyAddress = "0x7a2088a1bFc9d81c55368AE168C2C02570cB814F";
+  const proxyAddress = "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707";
 
   const implementationAddress = await readAddressFromSlot(
     proxyAddress,

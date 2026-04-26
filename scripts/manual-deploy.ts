@@ -59,10 +59,7 @@ async function main() {
   const proxiedV1 = MyContractV1.attach(transparentUpgradeableProxyAddress);
   const proxiedValue = await proxiedV1.value();
 
-  console.log(
-    "proxyAddress:",
-    transparentUpgradeableProxyAddress,
-  );
+  console.log("proxyAddress:", transparentUpgradeableProxyAddress);
   console.log("implementationAddress:", implementationAddress);
   console.log("proxyAdminAddress:", proxyAdminAddress);
   console.log("proxyAdmin owner:", await proxyAdmin.owner());

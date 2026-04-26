@@ -1,0 +1,40 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-06eabcdb1f567d27144a2cf7a9eeaff549f4788d",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/mocks/MockOracle.sol": "project/contracts/mocks/MockOracle.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/mocks/MockOracle.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\ncontract MockOracle {\n    int256 private price;\n\n    constructor(int256 initialPrice) {\n        price = initialPrice;\n    }\n\n    function latestRoundData()\n        external\n        view\n        returns (\n            uint80 roundId,\n            int256 answer,\n            uint256 startedAt,\n            uint256 updatedAt,\n            uint80 answeredInRound\n        )\n    {\n        return (uint80(1), price, block.timestamp, block.timestamp, uint80(1));\n    }\n\n    function setPrice(int256 newPrice) external {\n        price = newPrice;\n    }\n\n    function getPrice() external view returns (int256) {\n        return price;\n    }\n}\n"
+      }
+    }
+  }
+}
